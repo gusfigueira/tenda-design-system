@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tenda Design System — Storyboard</title>
+<style>
+  /* ── Reset & Base ─────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* Brand */
+    --brand-primary:          #DF2A23;
+    --brand-primary-hover:    #BC1D17;
+    --brand-primary-pressed:  #9B1B16;
+    --brand-primary-disabled: #FBCFCE;
+    --brand-primary-subtle:   #FEF2F2;
+    --brand-primary-mid:      #FDE8E7;
+
+    /* Neutrals */
+    --white:   #FFFFFF;
+    --gray-50: #F9FAFB;
+    --gray-100:#F3F4F6;
+    --gray-200:#E5E7EB;
+    --gray-300:#D1D5DB;
+    --gray-400:#9CA3AF;
+    --gray-500:#6B7280;
+    --gray-600:#4B5563;
+    --gray-700:#374151;
+    --gray-800:#1F2937;
+    --gray-900:#111827;
+
+    /* Feedback */
+    --success-bg:   #F0FDF4; --success-text: #15803D; --success-icon: #22C55E;
+    --warning-bg:   #FEFCE8; --warning-text: #A16207; --warning-icon: #EAB308;
+    --error-bg:     #FEF2F2; --error-text:   #B91C1C; --error-icon:   #EF4444;
+    --info-bg:      #EFF6FF; --info-text:    #1D4ED8; --info-icon:    #3B82F6;
+
+    /* Typography */
+    --font: -apple-system, 'SF Pro Display', 'SF Pro Text', BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+
+    /* Radius */
+    --r-xs:   4px;
+    --r-sm:   8px;
+    --r-md:   12px;
+    --r-lg:   16px;
+    --r-xl:   20px;
+    --r-2xl:  24px;
+    --r-full: 9999px;
+  }
+
+  html { font-family: var(--font); background: #F0F2F5; color: var(--gray-900); }
+
+  /* ── Layout ───────────────────────────────────────────────── */
+  .sidebar {
+    position: fixed; top: 0; left: 0; width: 220px; height: 100vh;
+    background: var(--gray-900); overflow-y: auto; z-index: 100;
+    padding: 0 0 32px;
+  }
+  .sidebar-logo {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 8px;
+  }
+  .sidebar-logo .logo-mark {
+    width: 32px; height: 32px; background: var(--brand-primary);
+    border-radius: 8px; display: inline-flex; align-items: center;
+    justify-content: center; margin-right: 10px;
+    font-size: 18px; font-weight: 800; color: #fff;
+  }
+  .sidebar-logo span { font-size: 16px; font-weight: 700; color: #fff; vertical-align: middle; }
+  .sidebar-logo .version { display: block; font-size: 11px; color: var(--gray-500); margin-top: 2px; }
+
+  .nav-group { margin-bottom: 4px; }
+  .nav-group-label {
+    padding: 8px 20px 4px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--gray-500);
+  }
+  .nav-link {
+    display: block; padding: 8px 20px; font-size: 13px; color: var(--gray-400);
+    text-decoration: none; border-radius: 0; cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    border-left: 2px solid transparent;
+  }
+  .nav-link:hover { color: #fff; background: rgba(255,255,255,0.05); }
+  .nav-link.active { color: #fff; border-left-color: var(--brand-primary); background: rgba(223,42,35,0.12); }
+
+  .main { margin-left: 220px; padding: 40px 48px; max-width: 1200px; }
+
+  /* ── Section ──────────────────────────────────────────────── */
+  .section { margin-bottom: 80px; scroll-margin-top: 40px; }
+  .section-header { margin-bottom: 32px; }
+  .section-title {
+    font-size: 26px; font-weight: 700; color: var(--gray-900); margin-bottom: 6px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--gray-200); margin-top: 2px;
+  }
+  .section-desc { font-size: 15px; color: var(--gray-500); line-height: 1.6; }
+
+  .story-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+  .story-label {
+    font-size: 11px; font-weight: 600; color: var(--gray-400); text-transform: uppercase;
+    letter-spacing: 0.06em; margin-bottom: 10px;
+  }
+  .story-card {
+    background: #fff; border-radius: var(--r-xl); padding: 24px;
+    border: 1px solid var(--gray-100);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .story-card.dark { background: var(--gray-900); border-color: var(--gray-800); }
+  .story-card.phone {
+    width: 390px; min-height: 200px; overflow: hidden;
+    border-radius: var(--r-2xl); box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  }
+
+  /* ── Buttons ──────────────────────────────────────────────── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 8px; border: none; cursor: pointer; font-family: var(--font);
+    font-weight: 600; letter-spacing: -0.01em; border-radius: var(--r-full);
+    transition: transform 0.1s, background 0.12s, opacity 0.12s;
+    white-space: nowrap; text-decoration: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-lg { height: 52px; padding: 0 24px; font-size: 17px; }
+  .btn-md { height: 44px; padding: 0 20px; font-size: 15px; }
+  .btn-sm { height: 36px; padding: 0 16px; font-size: 13px; }
+
+  .btn-primary { background: var(--brand-primary); color: #fff; }
+  .btn-primary:hover { background: var(--brand-primary-hover); }
+
+  .btn-secondary {
+    background: var(--brand-primary-subtle); color: var(--brand-primary);
+    border: 1.5px solid var(--brand-primary);
+  }
+  .btn-secondary:hover { background: var(--brand-primary-mid); }
+
+  .btn-ghost { background: transparent; color: var(--brand-primary); }
+  .btn-ghost:hover { background: var(--brand-primary-subtle); }
+
+  .btn-danger { background: var(--error-icon); color: #fff; }
+  .btn-danger:hover { background: var(--error-text); }
+
+  .btn-disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+  .btn-loading {
+    background: var(--brand-primary); color: #fff; gap: 8px;
+  }
+  .spinner {
+    width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff; border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Color Swatches ───────────────────────────────────────── */
+  .swatch-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swatch {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .swatch-box {
+    width: 52px; height: 52px; border-radius: var(--r-md);
+    border: 1px solid rgba(0,0,0,0.07);
+  }
+  .swatch-name { font-size: 10px; color: var(--gray-500); text-align: center; }
+  .swatch-hex  { font-size: 10px; color: var(--gray-400); font-family: monospace; }
+
+  /* ── Typography ───────────────────────────────────────────── */
+  .type-row { display: flex; align-items: baseline; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--gray-100); }
+  .type-row:last-child { border-bottom: none; }
+  .type-meta { width: 160px; flex-shrink: 0; }
+  .type-token { font-size: 11px; font-weight: 600; color: var(--brand-primary); font-family: monospace; }
+  .type-spec   { font-size: 11px; color: var(--gray-400); margin-top: 2px; }
+  .type-preview { color: var(--gray-900); }
+
+  /* ── Spacing ──────────────────────────────────────────────── */
+  .spacing-row { display: flex; align-items: center; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--gray-100); }
+  .spacing-row:last-child { border-bottom: none; }
+  .spacing-bar { background: var(--brand-primary); border-radius: 2px; height: 8px; opacity: 0.8; }
+  .spacing-label { font-size: 12px; font-family: monospace; color: var(--gray-500); width: 120px; }
+  .spacing-px { font-size: 12px; color: var(--gray-400); }
+
+  /* ── Input ────────────────────────────────────────────────── */
+  .input-wrap { position: relative; }
+  .floating-input {
+    width: 100%; height: 56px; border-radius: var(--r-md);
+    border: 1.5px solid var(--gray-200); background: #fff;
+    padding: 18px 16px 6px; font-size: 17px; font-family: var(--font);
+    color: var(--gray-900); outline: none; transition: border-color 0.18s;
+    appearance: none;
+  }
+  .floating-input:focus { border-color: var(--brand-primary); }
+  .floating-input.error { border-color: var(--error-icon); }
+  .floating-label {
+    position: absolute; left: 16px; top: 18px; font-size: 17px;
+    color: var(--gray-400); pointer-events: none;
+    transition: top 0.18s, font-size 0.18s, color 0.18s;
+  }
+  .floating-input:focus + .floating-label,
+  .floating-input:not(:placeholder-shown) + .floating-label {
+    top: 8px; font-size: 12px; color: var(--brand-primary);
+  }
+  .floating-input.error:focus + .floating-label,
+  .floating-input.error:not(:placeholder-shown) + .floating-label {
+    color: var(--error-text);
+  }
+  .input-hint { font-size: 12px; color: var(--gray-500); margin-top: 4px; padding-left: 16px; }
+  .input-error { font-size: 12px; color: var(--error-text); margin-top: 4px; padding-left: 16px; }
+
+  /* ── Toggle ───────────────────────────────────────────────── */
+  .toggle-track {
+    width: 51px; height: 31px; border-radius: 16px; position: relative;
+    cursor: pointer; transition: background 0.22s;
+    background: var(--gray-300);
+  }
+  .toggle-track.on { background: var(--brand-primary); }
+  .toggle-thumb {
+    position: absolute; width: 27px; height: 27px; border-radius: 50%;
+    background: #fff; top: 2px; left: 2px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+    transition: transform 0.22s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .toggle-track.on .toggle-thumb { transform: translateX(20px); }
+
+  /* ── Navigation Bar ───────────────────────────────────────── */
+  .nav-bar {
+    background: #fff; border-bottom: 0.5px solid var(--gray-200);
+    padding: 0 16px; height: 44px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-bar-title { font-size: 17px; font-weight: 600; color: var(--gray-900); }
+  .nav-bar-action { font-size: 17px; color: var(--brand-primary); cursor: pointer; }
+  .nav-bar-back { font-size: 17px; color: var(--brand-primary); display: flex; align-items: center; gap: 2px; cursor: pointer; }
+  .nav-bar-back::before { content: '‹'; font-size: 28px; line-height: 1; margin-top: -2px; }
+  .nav-bar-large { padding: 0 16px 8px; background: #fff; border-bottom: 0.5px solid var(--gray-200); }
+  .nav-bar-large .nav-bar { border-bottom: none; padding: 0; }
+  .nav-bar-large .large-title { font-size: 34px; font-weight: 700; color: var(--gray-900); padding: 0 0 4px; }
+
+  /* ── Tab Bar ──────────────────────────────────────────────── */
+  .tab-bar {
+    background: #fff; border-top: 0.5px solid var(--gray-200);
+    display: flex; padding: 8px 0 20px;
+  }
+  .tab-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    cursor: pointer; opacity: 0.5; transition: opacity 0.15s;
+  }
+  .tab-item.active { opacity: 1; }
+  .tab-icon { font-size: 24px; line-height: 1; }
+  .tab-label { font-size: 10px; font-weight: 500; color: var(--gray-500); }
+  .tab-item.active .tab-label { color: var(--brand-primary); }
+  .tab-item.active .tab-icon { filter: none; }
+  .tab-badge-wrap { position: relative; display: inline-block; }
+  .tab-badge {
+    position: absolute; top: -4px; right: -8px;
+    background: var(--brand-primary); color: #fff;
+    font-size: 9px; font-weight: 700; border-radius: 99px;
+    min-width: 16px; height: 16px; display: flex; align-items: center;
+    justify-content: center; padding: 0 3px;
+    border: 1.5px solid #fff;
+  }
+
+  /* ── Bottom Sheet ─────────────────────────────────────────── */
+  .sheet-bg {
+    background: var(--gray-900); border-radius: var(--r-2xl);
+    overflow: hidden; position: relative; min-height: 320px;
+  }
+  .sheet-overlay {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.48);
+    border-radius: var(--r-2xl);
+  }
+  .sheet {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: #fff; border-radius: var(--r-2xl) var(--r-2xl) 0 0;
+    padding-bottom: 24px;
+  }
+  .sheet-handle {
+    width: 36px; height: 4px; border-radius: 2px; background: var(--gray-200);
+    margin: 12px auto 8px;
+  }
+  .sheet-title {
+    font-size: 20px; font-weight: 600; text-align: center;
+    padding: 8px 16px 12px; border-bottom: 0.5px solid var(--gray-100);
+  }
+  .sheet-content { padding: 16px; }
+  .sheet-option {
+    display: flex; align-items: center; gap: 12px; padding: 14px 0;
+    border-bottom: 0.5px solid var(--gray-100); cursor: pointer;
+  }
+  .sheet-option:last-child { border-bottom: none; }
+  .sheet-option-icon { font-size: 24px; width: 32px; text-align: center; }
+  .sheet-option-text { flex: 1; font-size: 17px; color: var(--gray-900); }
+  .sheet-option-chevron { font-size: 16px; color: var(--gray-300); }
+
+  /* ── Toast ────────────────────────────────────────────────── */
+  .toast {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; border-radius: var(--r-md);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    margin-bottom: 10px; max-width: 380px;
+  }
+  .toast-icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+  }
+  .toast-text { flex: 1; }
+  .toast-msg  { font-size: 15px; font-weight: 600; }
+  .toast-desc { font-size: 13px; opacity: 0.8; margin-top: 1px; }
+  .toast-action { font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+
+  .toast.success { background: var(--success-bg); }
+  .toast.success .toast-icon { background: #DCFCE7; color: var(--success-text); }
+  .toast.success .toast-msg, .toast.success .toast-action { color: var(--success-text); }
+  .toast.success .toast-desc { color: var(--success-text); }
+
+  .toast.error { background: var(--error-bg); }
+  .toast.error .toast-icon { background: #FECACA; color: var(--error-text); }
+  .toast.error .toast-msg, .toast.error .toast-action { color: var(--error-text); }
+  .toast.error .toast-desc { color: var(--error-text); }
+
+  .toast.warning { background: var(--warning-bg); }
+  .toast.warning .toast-icon { background: #FEF9C3; color: var(--warning-text); }
+  .toast.warning .toast-msg  { color: var(--warning-text); }
+  .toast.warning .toast-desc { color: var(--warning-text); }
+
+  .toast.info { background: var(--info-bg); }
+  .toast.info .toast-icon { background: #DBEAFE; color: var(--info-text); }
+  .toast.info .toast-msg   { color: var(--info-text); }
+  .toast.info .toast-desc  { color: var(--info-text); }
+
+  .toast.default { background: var(--gray-900); }
+  .toast.default .toast-msg  { color: #fff; }
+  .toast.default .toast-desc { color: var(--gray-400); }
+  .toast.default .toast-action { color: var(--brand-primary); }
+
+  /* ── Skeleton ─────────────────────────────────────────────── */
+  @keyframes shimmer {
+    0%   { opacity: 0.6; }
+    50%  { opacity: 1; }
+    100% { opacity: 0.6; }
+  }
+  .skel {
+    background: var(--gray-100); border-radius: 6px;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+  .skel-card { background: #fff; border-radius: var(--r-lg); overflow: hidden; width: 160px; border: 1px solid var(--gray-100); }
+  .skel-img  { width: 100%; height: 120px; }
+  .skel-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+
+  /* ── Badge ────────────────────────────────────────────────── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    border-radius: var(--r-full); font-weight: 600; white-space: nowrap;
+  }
+  .badge-lg { padding: 5px 12px; font-size: 13px; }
+  .badge-md { padding: 3px 8px;  font-size: 12px; }
+  .badge-sm { padding: 2px 6px;  font-size: 11px; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  .badge-brand   { background: var(--brand-primary-subtle); color: var(--brand-primary); }
+  .badge-success { background: var(--success-bg); color: var(--success-text); }
+  .badge-warning { background: var(--warning-bg); color: var(--warning-text); }
+  .badge-error   { background: var(--error-bg);   color: var(--error-text); }
+  .badge-info    { background: var(--info-bg);     color: var(--info-text); }
+  .badge-neutral { background: var(--gray-100);    color: var(--gray-600); }
+  .badge-outline { background: transparent; color: var(--gray-500); border: 1px solid var(--gray-300); }
+
+  /* ── Product Card ─────────────────────────────────────────── */
+  .prod-card {
+    background: #fff; border-radius: var(--r-lg); overflow: hidden;
+    width: 160px; border: 1px solid var(--gray-100);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07); cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .prod-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.11); }
+  .prod-img {
+    width: 100%; height: 140px; object-fit: cover;
+    background: linear-gradient(135deg, #f5f5f5, #e8e8e8);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; position: relative;
+  }
+  .prod-img-badge { position: absolute; top: 8px; left: 8px; }
+  .prod-body { padding: 10px 12px 12px; }
+  .prod-name { font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 2px; line-height: 1.35; }
+  .prod-desc { font-size: 11px; color: var(--gray-400); margin-bottom: 6px; line-height: 1.4; }
+  .prod-footer { display: flex; align-items: flex-end; justify-content: space-between; }
+  .prod-price-block { display: flex; flex-direction: column; }
+  .prod-old-price { font-size: 11px; color: var(--gray-400); text-decoration: line-through; }
+  .prod-price { font-size: 15px; font-weight: 600; color: var(--gray-900); }
+  .prod-add {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--brand-primary); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 20px; line-height: 1;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .prod-add:hover { background: var(--brand-primary-hover); }
+  .prod-add:active { transform: scale(0.92); }
+
+  /* ── Establishment Card ───────────────────────────────────── */
+  .est-card {
+    background: #fff; border-radius: var(--r-lg); overflow: hidden;
+    border: 1px solid var(--gray-100); box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; max-width: 360px;
+  }
+  .est-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.11); }
+  .est-hero {
+    height: 140px; position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #DF2A23 0%, #9B1B16 100%);
+    display: flex; align-items: center; justify-content: center; font-size: 48px;
+  }
+  .est-hero-promoted { position: absolute; top: 8px; left: 8px; }
+  .est-body { padding: 12px 14px; }
+  .est-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .est-logo {
+    width: 44px; height: 44px; border-radius: var(--r-sm);
+    background: #fff; border: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .est-name { font-size: 17px; font-weight: 600; color: var(--gray-900); }
+  .est-rating { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+  .est-star { color: #F59E0B; font-size: 12px; }
+  .est-rating-num { font-size: 13px; font-weight: 600; color: var(--gray-900); }
+  .est-review-count { font-size: 13px; color: var(--gray-400); }
+  .est-meta { display: flex; gap: 14px; margin-bottom: 8px; }
+  .est-meta-item { font-size: 13px; color: var(--gray-500); }
+  .est-meta-free { color: var(--success-text); }
+  .est-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* ── Empty State ──────────────────────────────────────────── */
+  .empty-state {
+    display: flex; flex-direction: column; align-items: center; padding: 48px 32px;
+    text-align: center; background: #fff; border-radius: var(--r-xl);
+    border: 1px solid var(--gray-100);
+  }
+  .empty-emoji { font-size: 64px; line-height: 1; margin-bottom: 20px; }
+  .empty-title { font-size: 20px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+  .empty-desc  { font-size: 17px; color: var(--gray-500); line-height: 1.5; margin-bottom: 24px; max-width: 280px; }
+
+  /* ── Radius ───────────────────────────────────────────────── */
+  .radius-row { display: flex; flex-wrap: wrap; gap: 16px; }
+  .radius-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .radius-box {
+    width: 72px; height: 72px; background: var(--brand-primary-subtle);
+    border: 2px solid var(--brand-primary-mid);
+  }
+  .radius-label { font-size: 11px; font-weight: 600; color: var(--gray-500); text-align: center; }
+  .radius-val   { font-size: 11px; color: var(--gray-400); font-family: monospace; }
+
+  /* ── Shadow ───────────────────────────────────────────────── */
+  .shadow-row { display: flex; flex-wrap: wrap; gap: 24px; }
+  .shadow-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .shadow-box {
+    width: 80px; height: 80px; background: #fff;
+    border-radius: var(--r-lg);
+  }
+  .shadow-label { font-size: 11px; font-weight: 600; color: var(--gray-500); text-align: center; }
+
+  /* ── Header ───────────────────────────────────────────────── */
+  .ds-header {
+    background: linear-gradient(135deg, var(--brand-primary) 0%, #9B1B16 100%);
+    border-radius: var(--r-2xl); padding: 40px 48px; margin-bottom: 56px; color: #fff;
+    position: relative; overflow: hidden;
+  }
+  .ds-header::before {
+    content: ''; position: absolute; top: -60px; right: -40px;
+    width: 240px; height: 240px; border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  .ds-header::after {
+    content: ''; position: absolute; bottom: -80px; right: 80px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .ds-header h1 { font-size: 40px; font-weight: 800; margin-bottom: 8px; }
+  .ds-header p  { font-size: 17px; opacity: 0.85; line-height: 1.6; max-width: 500px; }
+  .ds-header-pills { display: flex; gap: 10px; margin-top: 20px; }
+  .ds-header-pill {
+    background: rgba(255,255,255,0.15); border-radius: var(--r-full);
+    padding: 5px 14px; font-size: 13px; font-weight: 600; backdrop-filter: blur(8px);
+  }
+
+  /* ── Motion demo ──────────────────────────────────────────── */
+  .motion-demo { display: flex; flex-wrap: wrap; gap: 12px; }
+  .motion-item {
+    background: var(--brand-primary); width: 48px; height: 48px;
+    border-radius: var(--r-md); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 11px; font-weight: 600; text-align: center;
+    line-height: 1.2;
+  }
+
+  /* scrollbar */
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+  /* ── Responsive ───────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ SIDEBAR ═══════════ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-mark">T</span>
+    <span>Tenda DS</span>
+    <span class="version">v1.0.0 · Mobile</span>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Foundations</div>
+    <a class="nav-link active" onclick="scrollTo('colors')">Colors</a>
+    <a class="nav-link" onclick="scrollTo('typography')">Typography</a>
+    <a class="nav-link" onclick="scrollTo('spacing')">Spacing</a>
+    <a class="nav-link" onclick="scrollTo('radius')">Border Radius</a>
+    <a class="nav-link" onclick="scrollTo('shadows')">Shadows</a>
+    <a class="nav-link" onclick="scrollTo('motion')">Motion</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-label">Components</div>
+    <a class="nav-link" onclick="scrollTo('button')">Button</a>
+    <a class="nav-link" onclick="scrollTo('input')">Input Field</a>
+    <a class="nav-link" onclick="scrollTo('toggle')">Toggle</a>
+    <a class="nav-link" onclick="scrollTo('navbar')">Navigation Bar</a>
+    <a class="nav-link" onclick="scrollTo('tabbar')">Tab Bar</a>
+    <a class="nav-link" onclick="scrollTo('bottomsheet')">Bottom Sheet</a>
+    <a class="nav-link" onclick="scrollTo('toast')">Toast</a>
+    <a class="nav-link" onclick="scrollTo('skeleton')">Skeleton</a>
+    <a class="nav-link" onclick="scrollTo('badge')">Badge</a>
+    <a class="nav-link" onclick="scrollTo('productcard')">Product Card</a>
+    <a class="nav-link" onclick="scrollTo('estcard')">Establishment Card</a>
+    <a class="nav-link" onclick="scrollTo('emptystate')">Empty State</a>
+  </div>
+</nav>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="main">
+
+  <!-- Header -->
+  <div class="ds-header">
+    <h1>Tenda Design System</h1>
+    <p>Sistema de design para aplicativo mobile, inspirado no Apple HIG e iFood. Consistente, acessível e rápido de implementar.</p>
+    <div class="ds-header-pills">
+      <span class="ds-header-pill">SF Pro</span>
+      <span class="ds-header-pill">8pt Grid</span>
+      <span class="ds-header-pill">#DF2A23</span>
+      <span class="ds-header-pill">React Native</span>
+    </div>
+  </div>
+
+  <!-- ═══ COLORS ═══ -->
+  <section class="section" id="colors">
+    <div class="section-header">
+      <div class="section-title">Colors</div>
+      <div class="section-desc">Tokens semânticos organizados por categoria. Sempre use os aliases semânticos, nunca valores hexadecimais diretamente no código.</div>
+    </div>
+
+    <div class="story-row">
+      <div class="story-card" style="flex:1;min-width:300px">
+        <div class="story-label">Brand</div>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-box" style="background:#FEF2F2"></div><div class="swatch-name">subtle</div><div class="swatch-hex">#FEF2F2</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#FBCFCE"></div><div class="swatch-name">disabled</div><div class="swatch-hex">#FBCFCE</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#F7A8A5"></div><div class="swatch-name">300</div><div class="swatch-hex">#F7A8A5</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#E84743"></div><div class="swatch-name">500</div><div class="swatch-hex">#E84743</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#DF2A23; border: none"></div><div class="swatch-name" style="color:var(--brand-primary);font-weight:700">primary ★</div><div class="swatch-hex">#DF2A23</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#BC1D17;border:none"></div><div class="swatch-name">hover</div><div class="swatch-hex">#BC1D17</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#9B1B16;border:none"></div><div class="swatch-name">pressed</div><div class="swatch-hex">#9B1B16</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#7F1D1A;border:none"></div><div class="swatch-name">900</div><div class="swatch-hex">#7F1D1A</div></div>
+        </div>
+      </div>
+
+      <div class="story-card" style="flex:1;min-width:300px">
+        <div class="story-label">Neutrals</div>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-box" style="background:#FFFFFF"></div><div class="swatch-name">white</div><div class="swatch-hex">#FFFFFF</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#F9FAFB"></div><div class="swatch-name">gray-50</div><div class="swatch-hex">#F9FAFB</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#F3F4F6"></div><div class="swatch-name">gray-100</div><div class="swatch-hex">#F3F4F6</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#E5E7EB"></div><div class="swatch-name">gray-200</div><div class="swatch-hex">#E5E7EB</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#9CA3AF"></div><div class="swatch-name">gray-400</div><div class="swatch-hex">#9CA3AF</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#6B7280;border:none"></div><div class="swatch-name">gray-500</div><div class="swatch-hex">#6B7280</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#374151;border:none"></div><div class="swatch-name">gray-700</div><div class="swatch-hex">#374151</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#111827;border:none"></div><div class="swatch-name">gray-900</div><div class="swatch-hex">#111827</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-row">
+      <div class="story-card" style="flex:1;min-width:300px">
+        <div class="story-label">Feedback</div>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-box" style="background:#F0FDF4"></div><div class="swatch-name">success-bg</div><div class="swatch-hex">#F0FDF4</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#22C55E;border:none"></div><div class="swatch-name">success-icon</div><div class="swatch-hex">#22C55E</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#15803D;border:none"></div><div class="swatch-name">success-text</div><div class="swatch-hex">#15803D</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#FEFCE8"></div><div class="swatch-name">warning-bg</div><div class="swatch-hex">#FEFCE8</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#EAB308;border:none"></div><div class="swatch-name">warning-icon</div><div class="swatch-hex">#EAB308</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#FEF2F2"></div><div class="swatch-name">error-bg</div><div class="swatch-hex">#FEF2F2</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#EF4444;border:none"></div><div class="swatch-name">error-icon</div><div class="swatch-hex">#EF4444</div></div>
+          <div class="swatch"><div class="swatch-box" style="background:#3B82F6;border:none"></div><div class="swatch-name">info-icon</div><div class="swatch-hex">#3B82F6</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TYPOGRAPHY ═══ -->
+  <section class="section" id="typography">
+    <div class="section-header">
+      <div class="section-title">Typography</div>
+      <div class="section-desc">Escala baseada no Apple HIG. Fonte: SF Pro (system font iOS). Sempre use os tokens — nunca valores de font-size fixos no código.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="type-row">
+        <div class="type-meta"><div class="type-token">largeTitle</div><div class="type-spec">34 / Bold / 41lh</div></div>
+        <div class="type-preview" style="font-size:34px;font-weight:700;letter-spacing:0.37px;line-height:41px">Tenda</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-token">title1</div><div class="type-spec">28 / Bold / 34lh</div></div>
+        <div class="type-preview" style="font-size:28px;font-weight:700;letter-spacing:0.36px">Meu Carrinho</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-token">title2</div><div class="type-spec">22 / Bold / 28lh</div></div>
+        <div class="type-preview" style="font-size:22px;font-weight:700;letter-spacing:0.35px">Categorias</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-token">title3</div><div class="type-spec">20 / Semibold / 25lh</div></div>
+        <div class="type-preview" style="font-size:20px;font-weight:600;letter-spacing:0.38px">Ofertas do dia</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-token">headline</div><div class="type-spec">17 / Semibold / 22lh</div></div>
+        <div class="type-preview" style="font-size:17px;font-weight:600;letter-spacing:-0.41px">Arroz Integral 1kg</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-token">body</div><div class="type-spec">17 / Regular / 22lh</div></div>
+        <div class="type-preview" style="font-size:17px;font-weight:400;letter-spacing:-0.41px">Produto fresquinho, direto do produtor.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-token">callout</div><div class="type-spec">16 / Regular / 21lh</div></div>
+        <div class="type-preview" style="font-size:16px;font-weight:400;letter-spacing:-0.32px">Válido até amanhã às 23h59</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-token">subheadline</div><div class="type-spec">15 / Regular / 20lh</div></div>
+        <div class="type-preview" style="font-size:15px;font-weight:400;letter-spacing:-0.24px">Entrega em 30-45 minutos</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-token">footnote</div><div class="type-spec">13 / Regular / 18lh</div></div>
+        <div class="type-preview" style="font-size:13px;font-weight:400;letter-spacing:-0.08px;color:var(--gray-500)">Preços sujeitos a alteração sem aviso prévio.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-token">caption1</div><div class="type-spec">12 / Regular / 16lh</div></div>
+        <div class="type-preview" style="font-size:12px;font-weight:400;color:var(--gray-500)">500g · Unidade</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><div class="type-token">caption2</div><div class="type-spec">11 / Regular / 13lh</div></div>
+        <div class="type-preview" style="font-size:11px;font-weight:400;color:var(--gray-400)">INÍCIO · BUSCAR · PEDIDOS · PERFIL</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SPACING ═══ -->
+  <section class="section" id="spacing">
+    <div class="section-header">
+      <div class="section-title">Spacing</div>
+      <div class="section-desc">Grid de 8pt. Todos os valores devem ser múltiplos de 4 ou 8. Use os tokens semânticos nos componentes.</div>
+    </div>
+    <div class="story-card">
+      <div class="spacing-row"><div class="spacing-label">stackXxs / insetXs</div><div class="spacing-bar" style="width:2px;height:14px"></div><div class="spacing-px">2px</div></div>
+      <div class="spacing-row"><div class="spacing-label">insetXs / stackXs</div><div class="spacing-bar" style="width:4px"></div><div class="spacing-px">4px</div></div>
+      <div class="spacing-row"><div class="spacing-label">insetSm / stackSm</div><div class="spacing-bar" style="width:8px"></div><div class="spacing-px">8px</div></div>
+      <div class="spacing-row"><div class="spacing-label">insetMd / stackMd</div><div class="spacing-bar" style="width:12px"></div><div class="spacing-px">12px</div></div>
+      <div class="spacing-row"><div class="spacing-label">insetLg / screenH.</div><div class="spacing-bar" style="width:16px"></div><div class="spacing-px">16px ← base unit</div></div>
+      <div class="spacing-row"><div class="spacing-label">insetXl</div><div class="spacing-bar" style="width:24px"></div><div class="spacing-px">24px</div></div>
+      <div class="spacing-row"><div class="spacing-label">inset2xl</div><div class="spacing-bar" style="width:32px"></div><div class="spacing-px">32px</div></div>
+      <div class="spacing-row"><div class="spacing-label">touchTarget</div><div class="spacing-bar" style="width:44px"></div><div class="spacing-px">44px ← iOS mín.</div></div>
+      <div class="spacing-row"><div class="spacing-label">sectionGap</div><div class="spacing-bar" style="width:64px"></div><div class="spacing-px">64px</div></div>
+    </div>
+  </section>
+
+  <!-- ═══ RADIUS ═══ -->
+  <section class="section" id="radius">
+    <div class="section-header">
+      <div class="section-title">Border Radius</div>
+      <div class="section-desc">Botões usam pill (9999px). Cards usam 16px. Bottom sheets usam 24px. Nunca use valores arbitrários.</div>
+    </div>
+    <div class="story-card">
+      <div class="radius-row">
+        <div class="radius-item"><div class="radius-box" style="border-radius:0"></div><div class="radius-label">none</div><div class="radius-val">0</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-label">xs</div><div class="radius-val">4px</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:8px"></div><div class="radius-label">sm</div><div class="radius-val">8px</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:12px"></div><div class="radius-label">md · input</div><div class="radius-val">12px</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:16px"></div><div class="radius-label">lg · card</div><div class="radius-val">16px</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:24px"></div><div class="radius-label">2xl · sheet</div><div class="radius-val">24px</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:9999px"></div><div class="radius-label">full · button</div><div class="radius-val">9999px</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SHADOWS ═══ -->
+  <section class="section" id="shadows">
+    <div class="section-header">
+      <div class="section-title">Shadows</div>
+      <div class="section-desc">Elevação iOS-style: baixa opacidade, espalhamento suave. Sombra mais alta = elemento mais proeminente.</div>
+    </div>
+    <div class="story-card">
+      <div class="shadow-row">
+        <div class="shadow-item"><div class="shadow-box" style="box-shadow:none;border:1px solid var(--gray-100)"></div><div class="shadow-label">none</div></div>
+        <div class="shadow-item"><div class="shadow-box" style="box-shadow:0 1px 2px rgba(0,0,0,0.06)"></div><div class="shadow-label">xs</div></div>
+        <div class="shadow-item"><div class="shadow-box" style="box-shadow:0 2px 4px rgba(0,0,0,0.08)"></div><div class="shadow-label">sm · cards</div></div>
+        <div class="shadow-item"><div class="shadow-box" style="box-shadow:0 4px 8px rgba(0,0,0,0.10)"></div><div class="shadow-label">md · dropdowns</div></div>
+        <div class="shadow-item"><div class="shadow-box" style="box-shadow:0 8px 16px rgba(0,0,0,0.12)"></div><div class="shadow-label">lg · modais</div></div>
+        <div class="shadow-item"><div class="shadow-box" style="box-shadow:0 16px 24px rgba(0,0,0,0.14)"></div><div class="shadow-label">xl</div></div>
+        <div class="shadow-item"><div class="shadow-box" style="box-shadow:0 -4px 16px rgba(0,0,0,0.10)"></div><div class="shadow-label">sheet</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ MOTION ═══ -->
+  <section class="section" id="motion">
+    <div class="section-header">
+      <div class="section-title">Motion</div>
+      <div class="section-desc">Animações iOS-style. Clique nos botões para ver o efeito de press.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-label" style="margin-bottom:16px">Durações</div>
+      <div style="display:flex;gap:32px;flex-wrap:wrap;margin-bottom:24px">
+        <div style="text-align:center"><div style="font-size:24px;font-weight:700;color:var(--brand-primary)">100ms</div><div style="font-size:12px;color:var(--gray-400);margin-top:4px">fast · press</div></div>
+        <div style="text-align:center"><div style="font-size:24px;font-weight:700;color:var(--brand-primary)">200ms</div><div style="font-size:12px;color:var(--gray-400);margin-top:4px">normal · transition</div></div>
+        <div style="text-align:center"><div style="font-size:24px;font-weight:700;color:var(--brand-primary)">300ms</div><div style="font-size:12px;color:var(--gray-400);margin-top:4px">slow · sheet open</div></div>
+        <div style="text-align:center"><div style="font-size:24px;font-weight:700;color:var(--brand-primary)">400ms</div><div style="font-size:12px;color:var(--gray-400);margin-top:4px">slower · screen</div></div>
+      </div>
+      <div class="story-label" style="margin-bottom:12px">Easing Curves</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <div style="background:var(--gray-50);border-radius:var(--r-md);padding:12px 16px;text-align:center">
+          <div style="font-size:13px;font-weight:600;color:var(--gray-700)">standard</div>
+          <div style="font-size:11px;color:var(--gray-400);font-family:monospace;margin-top:4px">0.25, 0.46, 0.45, 0.94</div>
+        </div>
+        <div style="background:var(--gray-50);border-radius:var(--r-md);padding:12px 16px;text-align:center">
+          <div style="font-size:13px;font-weight:600;color:var(--gray-700)">decelerate · enter</div>
+          <div style="font-size:11px;color:var(--gray-400);font-family:monospace;margin-top:4px">0.0, 0.0, 0.2, 1</div>
+        </div>
+        <div style="background:var(--gray-50);border-radius:var(--r-md);padding:12px 16px;text-align:center">
+          <div style="font-size:13px;font-weight:600;color:var(--gray-700)">accelerate · exit</div>
+          <div style="font-size:11px;color:var(--gray-400);font-family:monospace;margin-top:4px">0.4, 0.0, 1, 1</div>
+        </div>
+        <div style="background:var(--gray-50);border-radius:var(--r-md);padding:12px 16px;text-align:center">
+          <div style="font-size:13px;font-weight:600;color:var(--gray-700)">spring · iOS</div>
+          <div style="font-size:11px;color:var(--gray-400);font-family:monospace;margin-top:4px">damping:20 · stiff:300</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BUTTON ═══ -->
+  <section class="section" id="button">
+    <div class="section-header">
+      <div class="section-title">Button</div>
+      <div class="section-desc">4 variantes · 3 tamanhos · estados: default, pressed (scale 0.97), disabled, loading. Todos os botões usam border-radius pill.</div>
+    </div>
+
+    <div class="story-row">
+      <div class="story-card" style="flex:1">
+        <div class="story-label">Variantes</div>
+        <div style="display:flex;flex-direction:column;gap:12px;max-width:280px">
+          <button class="btn btn-primary btn-lg">Adicionar ao carrinho</button>
+          <button class="btn btn-secondary btn-lg">Ver mais produtos</button>
+          <button class="btn btn-ghost btn-lg">Cancelar</button>
+          <button class="btn btn-danger btn-lg">Remover item</button>
+        </div>
+      </div>
+
+      <div class="story-card" style="flex:1">
+        <div class="story-label">Tamanhos</div>
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <button class="btn btn-primary btn-lg">Large — 52px</button>
+          <button class="btn btn-primary btn-md">Medium — 44px</button>
+          <button class="btn btn-primary btn-sm">Small — 36px</button>
+        </div>
+      </div>
+
+      <div class="story-card" style="flex:1">
+        <div class="story-label">Estados</div>
+        <div style="display:flex;flex-direction:column;gap:12px;max-width:240px">
+          <button class="btn btn-primary btn-lg">Default</button>
+          <button class="btn btn-primary btn-lg btn-disabled">Disabled</button>
+          <button class="btn btn-loading btn-lg">
+            <div class="spinner"></div>
+            Processando...
+          </button>
+          <button class="btn btn-secondary btn-lg btn-disabled">Sec. Disabled</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ INPUT ═══ -->
+  <section class="section" id="input">
+    <div class="section-header">
+      <div class="section-title">Input Field</div>
+      <div class="section-desc">Label flutuante animada. Estados: default, focused (borda vermelha), error. Clique nos campos para ver o estado focused.</div>
+    </div>
+
+    <div class="story-row">
+      <div class="story-card" style="flex:1;max-width:400px">
+        <div class="story-label">Estados</div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+
+          <div>
+            <div class="input-wrap">
+              <input class="floating-input" placeholder=" " id="inp1" />
+              <label class="floating-label" for="inp1">E-mail</label>
+            </div>
+            <div class="input-hint">Use seu e-mail de cadastro</div>
+          </div>
+
+          <div>
+            <div class="input-wrap">
+              <input class="floating-input" placeholder=" " id="inp2" value="gustavo@tenda.com" />
+              <label class="floating-label" for="inp2">E-mail</label>
+            </div>
+          </div>
+
+          <div>
+            <div class="input-wrap">
+              <input class="floating-input error" placeholder=" " id="inp3" value="senha123" />
+              <label class="floating-label" for="inp3">Senha</label>
+            </div>
+            <div class="input-error">Senha incorreta. Tente novamente.</div>
+          </div>
+
+          <div>
+            <div class="input-wrap">
+              <input class="floating-input" placeholder=" " id="inp4" disabled />
+              <label class="floating-label" for="inp4">Campo desabilitado</label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TOGGLE ═══ -->
+  <section class="section" id="toggle">
+    <div class="section-header">
+      <div class="section-title">Toggle / Switch</div>
+      <div class="section-desc">Animação spring iOS-style. Clique para ativar/desativar.</div>
+    </div>
+
+    <div class="story-row">
+      <div class="story-card">
+        <div class="story-label">Interativo</div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:32px">
+            <div>
+              <div style="font-size:17px;font-weight:500;color:var(--gray-900)">Notificações de pedidos</div>
+              <div style="font-size:13px;color:var(--gray-400);margin-top:2px">Receba updates em tempo real</div>
+            </div>
+            <div class="toggle-track on" onclick="this.classList.toggle('on')">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:32px">
+            <div>
+              <div style="font-size:17px;font-weight:500;color:var(--gray-900)">Promoções e ofertas</div>
+              <div style="font-size:13px;color:var(--gray-400);margin-top:2px">Ofertas personalizadas</div>
+            </div>
+            <div class="toggle-track" onclick="this.classList.toggle('on')">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:32px">
+            <div>
+              <div style="font-size:17px;font-weight:500;color:var(--gray-400)">Modo escuro (em breve)</div>
+            </div>
+            <div class="toggle-track" style="opacity:0.4;pointer-events:none">
+              <div class="toggle-thumb"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ NAVIGATION BAR ═══ -->
+  <section class="section" id="navbar">
+    <div class="section-header">
+      <div class="section-title">Navigation Bar</div>
+      <div class="section-desc">3 variantes: standard (título inline), large title, modal (com botão fechar).</div>
+    </div>
+
+    <div class="story-row">
+      <div class="story-card phone" style="max-width:390px">
+        <div class="story-label" style="padding:12px 16px 0">Standard</div>
+        <div class="nav-bar">
+          <span class="nav-bar-back">Voltar</span>
+          <span class="nav-bar-title">Meu Carrinho</span>
+          <span class="nav-bar-action">Editar</span>
+        </div>
+        <div style="padding:20px 16px;background:var(--gray-50);min-height:120px;display:flex;align-items:center;justify-content:center">
+          <span style="color:var(--gray-300);font-size:13px">Conteúdo da tela</span>
+        </div>
+      </div>
+
+      <div class="story-card phone" style="max-width:390px">
+        <div class="story-label" style="padding:12px 16px 0">Large Title</div>
+        <div class="nav-bar-large">
+          <div class="nav-bar" style="border-bottom:none">
+            <span></span>
+            <span></span>
+            <span class="nav-bar-action" style="font-size:22px">⋯</span>
+          </div>
+          <div class="large-title">Início</div>
+        </div>
+        <div style="padding:20px 16px;background:var(--gray-50);min-height:80px"></div>
+      </div>
+
+      <div class="story-card phone" style="max-width:390px">
+        <div class="story-label" style="padding:12px 16px 0">Modal</div>
+        <div class="nav-bar">
+          <span style="width:60px"></span>
+          <span class="nav-bar-title">Detalhes do pedido</span>
+          <span style="width:30px;height:30px;border-radius:50%;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--gray-500);cursor:pointer">✕</span>
+        </div>
+        <div style="padding:20px 16px;background:var(--gray-50);min-height:100px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TAB BAR ═══ -->
+  <section class="section" id="tabbar">
+    <div class="section-header">
+      <div class="section-title">Tab Bar</div>
+      <div class="section-desc">Clique nas abas para alternar. Badge numérico no item Pedidos.</div>
+    </div>
+
+    <div class="story-card phone" style="max-width:390px">
+      <div style="background:var(--gray-50);height:180px;display:flex;align-items:center;justify-content:center">
+        <span style="color:var(--gray-300);font-size:13px">Conteúdo</span>
+      </div>
+      <div class="tab-bar" id="tabBarDemo">
+        <div class="tab-item active" onclick="setTab(0)">
+          <div class="tab-icon">🏠</div>
+          <span class="tab-label">Início</span>
+        </div>
+        <div class="tab-item" onclick="setTab(1)">
+          <div class="tab-icon">🔍</div>
+          <span class="tab-label">Buscar</span>
+        </div>
+        <div class="tab-item" onclick="setTab(2)">
+          <div class="tab-badge-wrap">
+            <div class="tab-icon">📦</div>
+            <div class="tab-badge">3</div>
+          </div>
+          <span class="tab-label">Pedidos</span>
+        </div>
+        <div class="tab-item" onclick="setTab(3)">
+          <div class="tab-icon">👤</div>
+          <span class="tab-label">Perfil</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BOTTOM SHEET ═══ -->
+  <section class="section" id="bottomsheet">
+    <div class="section-header">
+      <div class="section-title">Bottom Sheet</div>
+      <div class="section-desc">Clique no backdrop para fechar. Suporta swipe-to-dismiss e snap points.</div>
+    </div>
+
+    <div class="story-row">
+      <div class="sheet-bg" style="width:390px">
+        <div class="sheet-overlay"></div>
+        <div class="sheet">
+          <div class="sheet-handle"></div>
+          <div class="sheet-title">Opções de entrega</div>
+          <div class="sheet-content">
+            <div class="sheet-option">
+              <span class="sheet-option-icon">🛵</span>
+              <span class="sheet-option-text">Entrega padrão · 35-50 min</span>
+              <span style="font-size:15px;font-weight:600;color:var(--success-text)">Grátis</span>
+              <span class="sheet-option-chevron">›</span>
+            </div>
+            <div class="sheet-option">
+              <span class="sheet-option-icon">⚡</span>
+              <span class="sheet-option-text">Entrega expressa · 15-25 min</span>
+              <span style="font-size:15px;font-weight:600;color:var(--gray-700)">R$ 4,99</span>
+              <span class="sheet-option-chevron">›</span>
+            </div>
+            <div class="sheet-option">
+              <span class="sheet-option-icon">🏪</span>
+              <span class="sheet-option-text">Retirar na loja</span>
+              <span style="font-size:15px;font-weight:600;color:var(--success-text)">Grátis</span>
+              <span class="sheet-option-chevron">›</span>
+            </div>
+          </div>
+          <div style="padding:0 16px">
+            <button class="btn btn-primary btn-lg" style="width:100%">Confirmar entrega</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TOAST ═══ -->
+  <section class="section" id="toast">
+    <div class="section-header">
+      <div class="section-title">Toast</div>
+      <div class="section-desc">5 variantes. Auto-dismiss em 3.5s. Clique no botão para disparar o toast animado.</div>
+    </div>
+
+    <div class="story-card" style="max-width:480px">
+      <div class="toast success">
+        <div class="toast-icon">✓</div>
+        <div class="toast-text">
+          <div class="toast-msg">Produto adicionado!</div>
+          <div class="toast-desc">Arroz Integral foi ao carrinho.</div>
+        </div>
+        <div class="toast-action">Ver</div>
+      </div>
+      <div class="toast error">
+        <div class="toast-icon">✕</div>
+        <div class="toast-text">
+          <div class="toast-msg">Erro ao processar pagamento</div>
+          <div class="toast-desc">Verifique os dados do cartão.</div>
+        </div>
+        <div class="toast-action">Tentar</div>
+      </div>
+      <div class="toast warning">
+        <div class="toast-icon">!</div>
+        <div class="toast-text">
+          <div class="toast-msg">Estoque baixo</div>
+          <div class="toast-desc">Apenas 2 unidades restantes.</div>
+        </div>
+      </div>
+      <div class="toast info">
+        <div class="toast-icon">i</div>
+        <div class="toast-text">
+          <div class="toast-msg">Pedido em preparo</div>
+          <div class="toast-desc">Previsão de chegada: 35 min.</div>
+        </div>
+      </div>
+      <div class="toast default" style="margin-bottom:0">
+        <div class="toast-text">
+          <div class="toast-msg">Link copiado para a área de transferência</div>
+        </div>
+        <div class="toast-action">OK</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SKELETON ═══ -->
+  <section class="section" id="skeleton">
+    <div class="section-header">
+      <div class="section-title">Skeleton Screen</div>
+      <div class="section-desc">Shimmer pulsante para estados de carregamento. Presets para Product Card e Establishment Card.</div>
+    </div>
+
+    <div class="story-row">
+      <div class="story-card">
+        <div class="story-label">Product Card Skeleton</div>
+        <div style="display:flex;gap:12px">
+          <div class="skel-card">
+            <div class="skel skel-img"></div>
+            <div class="skel-body">
+              <div class="skel" style="height:13px;width:75%"></div>
+              <div class="skel" style="height:11px;width:50%"></div>
+              <div class="skel" style="height:15px;width:40%;margin-top:4px"></div>
+            </div>
+          </div>
+          <div class="skel-card">
+            <div class="skel skel-img"></div>
+            <div class="skel-body">
+              <div class="skel" style="height:13px;width:80%"></div>
+              <div class="skel" style="height:11px;width:55%"></div>
+              <div class="skel" style="height:15px;width:35%;margin-top:4px"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card" style="flex:1;max-width:380px">
+        <div class="story-label">Establishment Card Skeleton</div>
+        <div>
+          <div class="skel" style="height:120px;border-radius:var(--r-md);margin-bottom:12px"></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+            <div class="skel" style="width:44px;height:44px;border-radius:var(--r-sm);flex-shrink:0"></div>
+            <div style="flex:1">
+              <div class="skel" style="height:14px;width:60%;margin-bottom:6px"></div>
+              <div class="skel" style="height:12px;width:40%"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <div class="skel" style="height:20px;width:64px;border-radius:99px"></div>
+            <div class="skel" style="height:20px;width:56px;border-radius:99px"></div>
+            <div class="skel" style="height:20px;width:72px;border-radius:99px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-card" style="flex:1;max-width:300px">
+        <div class="story-label">List Items</div>
+        <div style="display:flex;flex-direction:column;gap:0">
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100)">
+            <div class="skel" style="width:48px;height:48px;border-radius:var(--r-md);flex-shrink:0"></div>
+            <div style="flex:1"><div class="skel" style="height:13px;width:65%;margin-bottom:6px"></div><div class="skel" style="height:11px;width:45%"></div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100)">
+            <div class="skel" style="width:48px;height:48px;border-radius:var(--r-md);flex-shrink:0"></div>
+            <div style="flex:1"><div class="skel" style="height:13px;width:70%;margin-bottom:6px"></div><div class="skel" style="height:11px;width:40%"></div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:10px 0">
+            <div class="skel" style="width:48px;height:48px;border-radius:var(--r-md);flex-shrink:0"></div>
+            <div style="flex:1"><div class="skel" style="height:13px;width:55%;margin-bottom:6px"></div><div class="skel" style="height:11px;width:35%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ BADGE ═══ -->
+  <section class="section" id="badge">
+    <div class="section-header">
+      <div class="section-title">Badge</div>
+      <div class="section-desc">7 variantes semânticas · 3 tamanhos · suporte a dot indicator.</div>
+    </div>
+
+    <div class="story-card">
+      <div class="story-label">Variantes</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+        <span class="badge badge-brand badge-md">Tenda</span>
+        <span class="badge badge-success badge-md"><span class="badge-dot" style="background:var(--success-text)"></span>Entrega grátis</span>
+        <span class="badge badge-warning badge-md">Pouco estoque</span>
+        <span class="badge badge-error badge-md">Esgotado</span>
+        <span class="badge badge-info badge-md">Novo</span>
+        <span class="badge badge-neutral badge-md">Supermercado</span>
+        <span class="badge badge-outline badge-md">Hortifruti</span>
+      </div>
+      <div class="story-label">Tamanhos</div>
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+        <span class="badge badge-brand badge-lg">Large</span>
+        <span class="badge badge-brand badge-md">Medium</span>
+        <span class="badge badge-brand badge-sm">Small</span>
+      </div>
+      <div class="story-label">Com desconto</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <span class="badge badge-error badge-md">20% OFF</span>
+        <span class="badge badge-success badge-md"><span class="badge-dot" style="background:var(--success-text)"></span>Aberto agora</span>
+        <span class="badge badge-warning badge-md">Últimas unidades</span>
+        <span class="badge badge-info badge-md">★ Destaque</span>
+        <span class="badge badge-brand badge-md">Patrocinado</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PRODUCT CARD ═══ -->
+  <section class="section" id="productcard">
+    <div class="section-header">
+      <div class="section-title">Product Card</div>
+      <div class="section-desc">Card vertical com imagem, nome, preço com desconto, badge e botão "+". Hover para ver elevação.</div>
+    </div>
+
+    <div class="story-row">
+      <div class="prod-card">
+        <div class="prod-img">
+          🌾
+          <div class="prod-img-badge">
+            <span class="badge badge-error badge-sm">20% OFF</span>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Arroz Integral Camil 1kg</div>
+          <div class="prod-desc">Tipo 1 · Grãos selecionados</div>
+          <div class="prod-footer">
+            <div class="prod-price-block">
+              <div class="prod-old-price">R$ 12,99</div>
+              <div class="prod-price">R$ 8,99</div>
+            </div>
+            <button class="prod-add">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img">🥦</div>
+        <div class="prod-body">
+          <div class="prod-name">Brócolis Orgânico</div>
+          <div class="prod-desc">Unidade · ~500g</div>
+          <div class="prod-footer">
+            <div class="prod-price-block">
+              <div class="prod-price">R$ 4,99</div>
+            </div>
+            <button class="prod-add">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img" style="background:linear-gradient(135deg,#f5f5f5,#ddd)">
+          🥛
+          <div class="prod-img-badge">
+            <span class="badge badge-neutral badge-sm">Leve 3 pague 2</span>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Leite Integral Italac 1L</div>
+          <div class="prod-footer">
+            <div class="prod-price-block">
+              <div class="prod-old-price">R$ 5,49</div>
+              <div class="prod-price">R$ 3,99</div>
+            </div>
+            <button class="prod-add">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prod-card" style="opacity:0.65">
+        <div class="prod-img" style="position:relative">
+          🥩
+          <div style="position:absolute;inset:0;background:rgba(255,255,255,0.7);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--gray-500)">Indisponível</div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Picanha Premium 1kg</div>
+          <div class="prod-footer">
+            <div class="prod-price-block">
+              <div class="prod-price" style="color:var(--gray-400)">R$ 59,90</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ESTABLISHMENT CARD ═══ -->
+  <section class="section" id="estcard">
+    <div class="section-header">
+      <div class="section-title">Establishment Card</div>
+      <div class="section-desc">Card de loja/restaurante com hero image, logo, rating, tempo de entrega e tags. Hover para elevação.</div>
+    </div>
+
+    <div class="story-row">
+      <div class="est-card">
+        <div class="est-hero">
+          🏪
+          <div class="est-hero-promoted">
+            <span class="badge badge-brand badge-sm">Patrocinado</span>
+          </div>
+        </div>
+        <div class="est-body">
+          <div class="est-header">
+            <div class="est-logo">T</div>
+            <div>
+              <div class="est-name">Supermercado Tenda</div>
+              <div class="est-rating">
+                <span class="est-star">★</span>
+                <span class="est-rating-num">4.8</span>
+                <span class="est-review-count">(1.240)</span>
+              </div>
+            </div>
+          </div>
+          <div class="est-meta">
+            <span class="est-meta-item">⏱ 25-40 min</span>
+            <span class="est-meta-item est-meta-free">🛵 Grátis</span>
+            <span class="est-meta-item">📍 1,2 km</span>
+          </div>
+          <div class="est-tags">
+            <span class="badge badge-neutral badge-sm">Supermercado</span>
+            <span class="badge badge-neutral badge-sm">Hortifruti</span>
+            <span class="badge badge-neutral badge-sm">Bebidas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="est-card">
+        <div class="est-hero" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">
+          🥩
+        </div>
+        <div class="est-body">
+          <div class="est-header">
+            <div class="est-logo">A</div>
+            <div>
+              <div class="est-name">Açougue do João</div>
+              <div class="est-rating">
+                <span class="est-star">★</span>
+                <span class="est-rating-num">4.6</span>
+                <span class="est-review-count">(327)</span>
+              </div>
+            </div>
+          </div>
+          <div class="est-meta">
+            <span class="est-meta-item">⏱ 40-55 min</span>
+            <span class="est-meta-item">🛵 R$ 3,99</span>
+            <span class="est-meta-item">📍 2,8 km</span>
+          </div>
+          <div class="est-tags">
+            <span class="badge badge-neutral badge-sm">Carnes</span>
+            <span class="badge badge-neutral badge-sm">Frios</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="est-card" style="opacity:0.65">
+        <div class="est-hero" style="background:var(--gray-200)">
+          🥗
+          <div style="position:absolute;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center">
+            <span style="color:#fff;font-size:17px;font-weight:700">Fechado</span>
+          </div>
+        </div>
+        <div class="est-body">
+          <div class="est-header">
+            <div class="est-logo">S</div>
+            <div>
+              <div class="est-name">Salada da Praia</div>
+              <div class="est-rating">
+                <span class="est-star">★</span>
+                <span class="est-rating-num">4.9</span>
+                <span class="est-review-count">(89)</span>
+              </div>
+            </div>
+          </div>
+          <div class="est-meta">
+            <span class="est-meta-item">Abre às 11h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EMPTY STATE ═══ -->
+  <section class="section" id="emptystate">
+    <div class="section-header">
+      <div class="section-title">Empty State</div>
+      <div class="section-desc">6 presets prontos: cart, search, orders, favorites, error, offline. Ação primária e secundária opcionais.</div>
+    </div>
+
+    <div class="story-row">
+      <div class="empty-state" style="max-width:320px">
+        <div class="empty-emoji">🛒</div>
+        <div class="empty-title">Seu carrinho está vazio</div>
+        <div class="empty-desc">Adicione produtos e volte aqui para finalizar seu pedido.</div>
+        <button class="btn btn-primary btn-md" style="width:100%">Explorar produtos</button>
+      </div>
+
+      <div class="empty-state" style="max-width:320px">
+        <div class="empty-emoji">🔍</div>
+        <div class="empty-title">Nenhum resultado encontrado</div>
+        <div class="empty-desc">Tente usar outras palavras ou verificar a ortografia.</div>
+        <button class="btn btn-primary btn-md" style="width:100%;margin-bottom:8px">Limpar busca</button>
+        <button class="btn btn-ghost btn-md" style="width:100%">Ver tudo</button>
+      </div>
+
+      <div class="empty-state" style="max-width:320px">
+        <div class="empty-emoji">😕</div>
+        <div class="empty-title">Algo deu errado</div>
+        <div class="empty-desc">Não conseguimos carregar as informações. Tente novamente.</div>
+        <button class="btn btn-secondary btn-md" style="width:100%">Tentar novamente</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Sidebar active state
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  // Tab bar demo
+  function setTab(index) {
+    const items = document.querySelectorAll('#tabBarDemo .tab-item');
+    items.forEach((item, i) => item.classList.toggle('active', i === index));
+  }
+
+  // Scroll spy
+  const sections = document.querySelectorAll('.section');
+  const links    = document.querySelectorAll('.nav-link');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`.nav-link[onclick*="${e.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

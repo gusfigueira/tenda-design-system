@@ -1,0 +1,17 @@
+{
+  "name": "@tenda/design-system",
+  "version": "0.1.0",
+  "description": "Design system mobile-first do app Tenda — tokens, componentes React Native e storyboard web.",
+  "main": "design-system/index.ts",
+  "types": "design-system/index.ts",
+  "scripts": {
+    "storyboard": "python3 -m http.server 4321 --directory storyboard"
+  },
+  "keywords": ["design-system", "react-native", "tenda", "tokens"],
+  "author": "Tenda",
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-native": ">=0.72.0"
+  }
+}
